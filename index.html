@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>8BitLoot Games</title>
+<meta name="description" content="Free pixel games by 8BitLoot. A new one after every season. Play in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Jersey+10&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:#f4f7ff;font:20px/1.25 "Jersey 10",Verdana,sans-serif;background:#080f26 linear-gradient(#16245a 2px,transparent 2px) 0 0/32px 32px;background-image:linear-gradient(#111c47 2px,transparent 2px),linear-gradient(90deg,#111c47 2px,transparent 2px);background-size:32px 32px}
+main{max-width:480px;margin:auto;padding:28px 18px 36px}
+h1{margin:0;text-align:center;font:20px/1.3 "Press Start 2P",monospace;color:#fff;text-shadow:0 3px #16101f}h1 img{width:min(74%,300px);aspect-ratio:auto;margin:0 auto 10px}
+.sub{margin:12px 0 24px;text-align:center;color:#c3cdf0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+a{display:grid;grid-template-columns:128px 1fr;align-items:center;color:inherit;text-decoration:none;background:#101b4d;box-shadow:0 0 0 3px #16101f,0 0 0 6px #fff,0 0 0 9px #16101f;margin:6px}
+img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.t{padding:8px 12px}.t b{display:block;font-weight:400;font-size:23px;line-height:1.2;color:#ffd23a}.t span{display:block;font-size:19px;line-height:1.15}.t small{display:block;margin-top:3px;font-size:16px;color:#c3cdf0}
+.new{grid-template-columns:1fr}.new .t{padding:12px 14px 14px}.new b{font-size:31px}.new span{font-size:22px}
+.tag{position:absolute;align-self:start;margin:10px;padding:5px 9px;background:#c4261b;color:#fff;font:12px/1.3 "Press Start 2P",monospace;box-shadow:0 0 0 3px #16101f}
+.play{margin-top:12px;padding:13px;text-align:center;font-size:26px;line-height:1;color:#16101f;background:#ffc52e;box-shadow:0 0 0 3px #16101f,inset 0 -5px #e08a17,inset 0 3px #ffffff80}
+a:hover,a:focus-visible{box-shadow:0 0 0 3px #16101f,0 0 0 6px #ffd23a,0 0 0 9px #16101f;outline:0}a:active{transform:translateY(2px)}
+</style></head><body>
+<main><h1><img src="logo.png" alt="8BitLoot" width="900" height="183">GAMES</h1><p class="sub">A new game after every season.</p><ul id="list"></ul></main>
+<script src="games.js"></script>
+<script>
+const el = (n, c, x) => { const e = document.createElement(n); if (c) e.className = c; if (x) e.textContent = x; return e; };
+GAMES.forEach((q, i) => {
+  const li = el('li'), a = el('a', i ? '' : 'new'), im = el('img'), t = el('div', 't'); a.href = q.url; im.src = q.cover; im.alt = ''; im.width = 640; im.height = 400;
+  t.append(el('b', '', q.name), el('span', '', q.line), el('small', '', q.season)); if (!i) { const p = el('div', 'play', 'Play'); t.append(p); a.append(el('div', 'tag', 'NEW')); }
+  a.append(im, t); li.append(a); document.getElementById('list').append(li);
+});
+</script>
+</body></html>
